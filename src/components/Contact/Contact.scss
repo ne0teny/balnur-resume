@@ -1,0 +1,113 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact {
+  &__inner {
+    @include container;
+  }
+
+  &__wrapper {
+    @include card;
+    padding: clamp(2rem, 5vw, 3rem);
+    display: grid;
+    gap: 2.5rem;
+    background: linear-gradient(135deg, $color-white 0%, rgba($color-slate-100, 0.5) 100%);
+    border: 1px solid rgba($color-navy-800, 0.08);
+
+    @include respond-to(md) {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 3rem;
+    }
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $color-gold-600;
+    background: rgba($color-gold-500, 0.1);
+    border-radius: 100px;
+  }
+
+  &__status-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  &__text {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+    color: $color-slate-500;
+    line-height: 1.7;
+    max-width: 400px;
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: $color-white;
+    border: 1px solid rgba($color-navy-800, 0.06);
+    border-radius: $radius-md;
+    transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
+    @include focus-ring;
+
+    &:hover:not(&--static) {
+      transform: translateX(6px);
+      box-shadow: $shadow-card;
+      border-color: rgba($color-gold-500, 0.3);
+    }
+
+    &--static {
+      cursor: default;
+    }
+  }
+
+  &__card-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($color-navy-800, 0.05);
+    border-radius: $radius-sm;
+    color: $color-gold-600;
+    flex-shrink: 0;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__card-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-slate-500;
+    margin-bottom: 0.15rem;
+  }
+
+  &__card-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $color-navy-800;
+  }
+}

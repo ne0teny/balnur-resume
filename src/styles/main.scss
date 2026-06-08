@@ -1,0 +1,113 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'animations';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: $font-body;
+  font-size: 16px;
+  line-height: 1.6;
+  color: $color-navy-700;
+  background-color: $color-slate-100;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  position: relative;
+
+  &__main {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.section,
+.metrics,
+.hero,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding-block: $section-padding;
+  position: relative;
+
+  &--light {
+    background: $color-slate-100;
+  }
+
+  &--white {
+    background: $color-white;
+  }
+
+  &--dark {
+    background: linear-gradient(160deg, $color-navy-900 0%, $color-navy-800 50%, $color-navy-700 100%);
+    color: $color-slate-200;
+  }
+}
+
+.section__header {
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.section__title {
+  @include section-title;
+}
+
+.section__title--light {
+  color: $color-white;
+}
+
+.section__accent {
+  @include gold-accent-line;
+}
+
+.section__subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  color: $color-slate-500;
+  max-width: 520px;
+}
+
+.section__subtitle--light {
+  color: $color-slate-300;
+}

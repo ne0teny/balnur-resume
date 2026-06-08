@@ -1,0 +1,164 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-header;
+  padding-block: 1rem;
+  transition: background $transition-base, box-shadow $transition-base, padding $transition-base;
+
+  &--scrolled {
+    background: rgba($color-navy-900, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    padding-block: 0.75rem;
+  }
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    @include focus-ring;
+  }
+
+  &__logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, $color-gold-500, $color-gold-400);
+    color: $color-navy-900;
+    font-weight: 700;
+    font-size: 0.8rem;
+    border-radius: $radius-sm;
+    letter-spacing: 0.02em;
+  }
+
+  &__logo-text {
+    font-family: $font-display;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $color-white;
+    letter-spacing: 0.01em;
+  }
+
+  &__nav {
+    margin-left: auto;
+
+    @media (max-width: 767px) {
+      position: fixed;
+      inset: 0;
+      top: 60px;
+      background: rgba($color-navy-900, 0.97);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity $transition-base, visibility $transition-base;
+
+      &--open {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  &__nav-list {
+    display: flex;
+    gap: 0.25rem;
+
+    @media (max-width: 767px) {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  &__nav-link {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba($color-white, 0.8);
+    border-radius: $radius-sm;
+    transition: color $transition-fast, background $transition-fast;
+    @include focus-ring;
+
+    &:hover {
+      color: $color-white;
+      background: rgba($color-white, 0.08);
+    }
+
+    @media (max-width: 767px) {
+      font-size: 1.25rem;
+      padding: 0.75rem 1.5rem;
+    }
+  }
+
+  &__cta {
+    padding: 0.55rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-navy-900;
+    background: linear-gradient(135deg, $color-gold-500, $color-gold-400);
+    border-radius: $radius-sm;
+    transition: transform $transition-fast, box-shadow $transition-fast;
+    white-space: nowrap;
+    @include focus-ring;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba($color-gold-500, 0.4);
+    }
+
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+    margin-left: auto;
+    @include focus-ring;
+
+    @media (max-width: 767px) {
+      display: flex;
+    }
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: $color-white;
+      border-radius: 2px;
+      transition: transform $transition-base, opacity $transition-fast;
+    }
+
+    &--open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &--open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    &--open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}

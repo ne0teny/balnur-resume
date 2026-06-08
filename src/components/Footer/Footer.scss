@@ -1,0 +1,43 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background: $color-navy-900;
+  padding: 2rem $container-padding;
+
+  &__inner {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: $color-slate-300;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, $color-gold-500, $color-gold-400);
+    color: $color-navy-900;
+    font-weight: 700;
+    font-size: 0.65rem;
+    border-radius: 6px;
+  }
+
+  &__copy {
+    font-size: 0.8rem;
+    color: $color-slate-500;
+  }
+}

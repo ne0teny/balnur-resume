@@ -1,0 +1,174 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.experience {
+  position: relative;
+  overflow: hidden;
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 800px;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+
+    &:last-child {
+      padding-bottom: 0;
+
+      .experience__line { display: none; }
+    }
+  }
+
+  &__marker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $color-gold-500, $color-gold-400);
+    box-shadow: 0 0 0 4px rgba($color-gold-500, 0.2);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  &__line {
+    position: absolute;
+    top: 14px;
+    width: 2px;
+    height: calc(100% + 2rem);
+    background: linear-gradient(to bottom, $color-gold-500, rgba($color-gold-500, 0.1));
+  }
+
+  &__card {
+    @include card;
+    padding: 1.5rem 1.75rem;
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: $shadow-elevated;
+    }
+  }
+
+  &__card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__card-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__company-badge {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, $color-navy-800, $color-navy-700);
+    color: $color-gold-400;
+    font-family: $font-display;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: $radius-sm;
+    flex-shrink: 0;
+  }
+
+  &__company {
+    font-family: $font-display;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: $color-navy-800;
+  }
+
+  &__role {
+    font-size: 0.95rem;
+    color: $color-gold-600;
+    font-weight: 500;
+    margin-top: 0.15rem;
+  }
+
+  &__period {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: $color-slate-500;
+    padding: 0.3rem 0.75rem;
+    background: rgba($color-navy-800, 0.05);
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  &__summary {
+    font-size: 0.95rem;
+    color: $color-slate-500;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba($color-navy-800, 0.06);
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  &__tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $color-navy-700;
+    padding: 0.25rem 0.65rem;
+    background: rgba($color-gold-500, 0.1);
+    border: 1px solid rgba($color-gold-500, 0.2);
+    border-radius: 100px;
+  }
+
+  &__duties {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+      color: $color-navy-600;
+      line-height: 1.5;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: $color-gold-500;
+      }
+    }
+  }
+}

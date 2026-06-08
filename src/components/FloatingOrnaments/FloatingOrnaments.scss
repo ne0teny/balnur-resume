@@ -1,0 +1,76 @@
+@use '../../styles/variables' as *;
+
+.floating-ornaments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+
+  &--light {
+    color: rgba($color-navy-800, 0.06);
+
+    .floating-ornaments__symbol {
+      color: rgba($color-gold-600, 0.12);
+    }
+
+    .floating-ornaments__bar {
+      background: linear-gradient(to top, rgba($color-gold-500, 0.08), rgba($color-gold-500, 0.02));
+      border-color: rgba($color-gold-500, 0.1);
+    }
+  }
+
+  &--dark {
+    color: rgba($color-white, 0.04);
+
+    .floating-ornaments__symbol {
+      color: rgba($color-gold-400, 0.1);
+    }
+
+    .floating-ornaments__bar {
+      background: linear-gradient(to top, rgba($color-gold-400, 0.1), rgba($color-gold-400, 0.02));
+      border-color: rgba($color-gold-400, 0.12);
+    }
+  }
+
+  &__symbol {
+    position: absolute;
+    font-family: $font-display;
+    font-weight: 600;
+    animation: float 7s ease-in-out infinite;
+    user-select: none;
+
+    &--sm { font-size: 1.5rem; }
+    &--md { font-size: 2.25rem; }
+    &--lg { font-size: 3rem; }
+  }
+
+  &__bar {
+    position: absolute;
+    width: 8px;
+    border-radius: 4px 4px 0 0;
+    border: 1px solid;
+    animation: bar-pulse 4s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+
+  &__ring {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    right: 10%;
+    animation: spin-slow 40s linear infinite;
+    opacity: 0.4;
+  }
+}
+
+@keyframes bar-pulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.6; }
+  50% { transform: scaleY(1.15); opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

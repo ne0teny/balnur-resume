@@ -1,0 +1,44 @@
+// Colors — finance palette
+$color-navy-900: #060f1e;
+$color-navy-800: #0c1f3d;
+$color-navy-700: #132d52;
+$color-navy-600: #1a3a66;
+$color-navy-500: #234b7a;
+
+$color-gold-400: #d4af37;
+$color-gold-500: #c9a227;
+$color-gold-600: #b08d1e;
+
+$color-slate-100: #f0f4f8;
+$color-slate-200: #e2e8f0;
+$color-slate-300: #cbd5e1;
+$color-slate-400: #94a3b8;
+$color-slate-500: #64748b;
+
+$color-white: #ffffff;
+$color-accent: #3b82f6;
+
+// Typography
+$font-display: 'Cormorant Garamond', Georgia, serif;
+$font-body: 'Manrope', system-ui, sans-serif;
+
+// Spacing
+$section-padding: clamp(4rem, 8vw, 7rem);
+$container-max: 1140px;
+$container-padding: clamp(1.25rem, 4vw, 2rem);
+
+// Effects
+$shadow-card: 0 4px 24px rgba(6, 15, 30, 0.12);
+$shadow-elevated: 0 12px 48px rgba(6, 15, 30, 0.2);
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Z-index
+$z-header: 100;
+$z-overlay: 50;

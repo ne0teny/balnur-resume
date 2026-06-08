@@ -1,0 +1,231 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.profile {
+  position: relative;
+  overflow: hidden;
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__header {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  &__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+
+    @include respond-to(lg) {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+
+  &__card {
+    @include card;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, $color-gold-500, $color-gold-400, transparent);
+    }
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($color-navy-800, 0.06);
+    border-radius: $radius-sm;
+    color: $color-gold-600;
+    margin-bottom: 1.25rem;
+
+    svg { width: 24px; height: 24px; }
+  }
+
+  &__text {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: $color-navy-600;
+  }
+
+  &__quote {
+    position: relative;
+    padding: 1.25rem 1.5rem 1.25rem 2.5rem;
+    background: linear-gradient(135deg, rgba($color-navy-800, 0.04), rgba($color-gold-500, 0.06));
+    border-left: 3px solid $color-gold-500;
+    border-radius: 0 $radius-sm $radius-sm 0;
+    font-family: $font-display;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: $color-navy-700;
+    line-height: 1.6;
+  }
+
+  &__quote-mark {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.5rem;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: $color-gold-500;
+    opacity: 0.5;
+    font-style: normal;
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &__panel {
+    @include card;
+    padding: 1.5rem;
+  }
+
+  &__panel-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-gold-600;
+    margin-bottom: 1rem;
+  }
+
+  &__languages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__language-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $color-navy-800;
+    margin-bottom: 0.4rem;
+  }
+
+  &__language-level {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: $color-slate-500;
+  }
+
+  &__language-bar {
+    height: 6px;
+    background: rgba($color-navy-800, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  &__language-fill {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, $color-gold-500, $color-gold-400);
+    border-radius: 3px;
+    transition: width 1.2s ease;
+  }
+
+  &__focus-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__focus-tag {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: $color-navy-700;
+    background: rgba($color-navy-800, 0.05);
+    border: 1px solid rgba($color-navy-800, 0.08);
+    border-radius: 100px;
+    transition: background $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      background: rgba($color-gold-500, 0.1);
+      border-color: rgba($color-gold-500, 0.3);
+    }
+  }
+
+  &__strengths-header {
+    margin-bottom: 1.25rem;
+  }
+
+  &__strengths-title {
+    font-family: $font-display;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $color-navy-800;
+  }
+
+  &__strengths {
+    display: grid;
+    gap: 1rem;
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__strength {
+    @include card;
+    padding: 1.25rem;
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-elevated;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $color-navy-800;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: $color-slate-500;
+      line-height: 1.55;
+    }
+  }
+
+  &__strength-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($color-gold-500, 0.12);
+    border-radius: $radius-sm;
+    color: $color-gold-600;
+    margin-bottom: 0.85rem;
+
+    svg { width: 20px; height: 20px; }
+  }
+}

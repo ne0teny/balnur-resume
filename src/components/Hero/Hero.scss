@@ -1,0 +1,254 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem $container-padding 4rem;
+  background: linear-gradient(160deg, rgba($color-navy-900, 0.94) 0%, rgba($color-navy-800, 0.92) 45%, rgba($color-navy-700, 0.9) 100%);
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba($color-white, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($color-white, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 20%, transparent 70%);
+  }
+
+  &__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: pulse-glow 6s ease-in-out infinite;
+
+    &--1 {
+      width: 400px;
+      height: 400px;
+      top: -10%;
+      right: -5%;
+      background: rgba($color-gold-500, 0.12);
+    }
+
+    &--2 {
+      width: 300px;
+      height: 300px;
+      bottom: 10%;
+      left: -5%;
+      background: rgba($color-accent, 0.08);
+      animation-delay: -3s;
+    }
+  }
+
+  &__chart {
+    position: absolute;
+    bottom: 15%;
+    right: 5%;
+    width: min(400px, 50vw);
+    opacity: 0.5;
+    animation: float 8s ease-in-out infinite;
+
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+
+  &__chart-line {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: draw-line 2s ease forwards 0.8s;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    @include container;
+    text-align: center;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: rgba($color-white, 0.06);
+    border: 1px solid rgba($color-gold-500, 0.3);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: $color-gold-400;
+    margin-bottom: 1.5rem;
+  }
+
+  &__badge-dot {
+    width: 8px;
+    height: 8px;
+    background: $color-gold-400;
+    border-radius: 50%;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 700;
+    color: $color-white;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  &__role {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 500;
+    color: $color-gold-400;
+    margin-bottom: 0.5rem;
+  }
+
+  &__tagline {
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    color: $color-slate-400;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  &__coins {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__coin {
+    position: absolute;
+    font-family: $font-display;
+    font-weight: 700;
+    color: rgba($color-gold-400, 0.15);
+    animation: float 6s ease-in-out infinite;
+    user-select: none;
+
+    &--1 {
+      font-size: 4rem;
+      top: 20%;
+      left: 10%;
+    }
+
+    &--2 {
+      font-size: 3rem;
+      top: 60%;
+      right: 12%;
+      animation-delay: -2s;
+    }
+
+    &--3 {
+      font-size: 2.5rem;
+      bottom: 25%;
+      left: 20%;
+      animation-delay: -4s;
+    }
+  }
+
+  &__chart-area {
+    opacity: 0;
+    animation: fadeIn 1.5s ease 1s forwards;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    color: $color-slate-400;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  &__meta-divider {
+    color: $color-slate-500;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+  }
+
+  &__btn {
+    padding: 0.85rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: $radius-sm;
+    transition: transform $transition-fast, box-shadow $transition-fast, background $transition-fast;
+    @include focus-ring;
+
+    &--primary {
+      color: $color-navy-900;
+      background: linear-gradient(135deg, $color-gold-500, $color-gold-400);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba($color-gold-500, 0.35);
+      }
+    }
+
+    &--secondary {
+      color: $color-white;
+      background: rgba($color-white, 0.08);
+      border: 1px solid rgba($color-white, 0.15);
+
+      &:hover {
+        background: rgba($color-white, 0.12);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: $color-slate-500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 1.5s both;
+  }
+
+  &__scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, $color-gold-500, transparent);
+    animation: float 2s ease-in-out infinite;
+  }
+
+  &__animate {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeInUp 0.7s ease forwards;
+
+    @for $i from 1 through 6 {
+      &--#{$i} {
+        animation-delay: #{0.15 + $i * 0.12}s;
+      }
+    }
+  }
+}

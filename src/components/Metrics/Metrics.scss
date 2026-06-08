@@ -1,0 +1,64 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.metrics {
+  position: relative;
+  z-index: 1;
+  margin-top: -3rem;
+  padding-inline: $container-padding;
+  padding-bottom: 1rem;
+
+  &__grid {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  &__card {
+    @include card;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    transition: transform $transition-base, box-shadow $transition-base;
+    border-top: 3px solid transparent;
+    background: linear-gradient($color-white, $color-white) padding-box,
+      linear-gradient(135deg, rgba($color-gold-500, 0.4), rgba($color-navy-800, 0.1)) border-box;
+    border: 1px solid transparent;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: $shadow-elevated;
+    }
+  }
+
+  &__value {
+    font-family: $font-display;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: $color-navy-800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  &__suffix {
+    color: $color-gold-600;
+  }
+
+  &__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $color-navy-700;
+    margin-bottom: 0.35rem;
+  }
+
+  &__desc {
+    font-size: 0.78rem;
+    color: $color-slate-500;
+    line-height: 1.4;
+  }
+}
