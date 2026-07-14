@@ -73,6 +73,10 @@ export function Hero() {
           {personalInfo.tagline}
         </p>
 
+        <p className="hero__print-contact">
+          {personalInfo.phone} · {personalInfo.email} · {personalInfo.location}
+        </p>
+
         <p className="hero__meta hero__animate hero__animate--4">
           <span>{personalInfo.location}</span>
           <span className="hero__meta-divider">·</span>

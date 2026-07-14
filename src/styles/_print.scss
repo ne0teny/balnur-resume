@@ -1,0 +1,222 @@
+@use 'variables' as *;
+
+// Печатная версия резюме (используется браузерным "Печать → Сохранить как PDF").
+// Отключаем декоративную анимацию/фон лендинга и приводим секции
+// к аккуратному чёрно-белому документу, удобному для чтения на бумаге.
+@media print {
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: $color-white !important;
+    color: $color-navy-800 !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  .living-bg,
+  .floating-ornaments,
+  .header,
+  .footer,
+  .hero__bg,
+  .hero__scroll,
+  .hero__actions {
+    display: none !important;
+  }
+
+  .app__main {
+    z-index: auto;
+  }
+
+  .section {
+    padding-block: 1.25rem !important;
+    background: none !important;
+    color: $color-navy-800 !important;
+  }
+
+  .section__subtitle {
+    color: $color-slate-500 !important;
+  }
+
+  .section__title--light,
+  .section__subtitle--light {
+    color: $color-navy-800 !important;
+  }
+
+  .section__subtitle--light {
+    color: $color-slate-500 !important;
+  }
+
+  // Все элементы с scroll-анимацией должны выглядеть как финальный кадр.
+  .animate-in,
+  .animate-in-left,
+  .animate-in-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0s !important;
+  }
+
+  // Hero
+  .hero {
+    min-height: auto !important;
+    padding: 0 0 1rem !important;
+    background: none !important;
+    overflow: visible !important;
+  }
+
+  .hero__content {
+    transform: none !important;
+  }
+
+  .hero__animate {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero__title,
+  .hero__role {
+    color: $color-navy-800 !important;
+  }
+
+  .hero__tagline {
+    color: $color-slate-500 !important;
+  }
+
+  .hero__meta {
+    color: $color-slate-500 !important;
+  }
+
+  .hero__meta-divider {
+    color: $color-slate-400 !important;
+  }
+
+  .hero__badge {
+    background: none !important;
+    border-color: rgba($color-gold-600, 0.5) !important;
+    color: $color-gold-600 !important;
+  }
+
+  .hero__print-contact {
+    display: block !important;
+    color: $color-slate-500 !important;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  // Metrics
+  .metrics {
+    margin-top: 0.5rem !important;
+  }
+
+  // Skills (тёмная секция на экране → светлая на бумаге)
+  .skills::before {
+    display: none !important;
+  }
+
+  .skills__competencies {
+    background: none !important;
+    border: 1px solid rgba($color-navy-800, 0.15) !important;
+  }
+
+  .skills__section-label,
+  .skills__group-title {
+    color: $color-gold-600 !important;
+    border-bottom-color: rgba($color-navy-800, 0.15) !important;
+  }
+
+  .skills__bar-header {
+    color: $color-navy-700 !important;
+  }
+
+  .skills__bar-percent {
+    color: $color-gold-600 !important;
+  }
+
+  .skills__bar-track {
+    background: rgba($color-navy-800, 0.1) !important;
+  }
+
+  .skills__tag {
+    color: $color-navy-700 !important;
+    background: rgba($color-navy-800, 0.04) !important;
+    border-color: rgba($color-navy-800, 0.15) !important;
+  }
+
+  .skills__tag-level {
+    color: $color-gold-600 !important;
+    background: rgba($color-gold-500, 0.12) !important;
+  }
+
+  // Education (тёмная карточка → светлая на бумаге)
+  .education__card--main {
+    background: none !important;
+    border: 1px solid rgba($color-navy-800, 0.15) !important;
+
+    .education__label {
+      color: $color-gold-600 !important;
+    }
+
+    .education__institution {
+      color: $color-navy-800 !important;
+    }
+
+    .education__specialty,
+    .education__focus {
+      color: $color-slate-500 !important;
+    }
+
+    .education__card-icon {
+      background: rgba($color-navy-800, 0.06) !important;
+      color: $color-gold-600 !important;
+    }
+  }
+
+  // Experience
+  .experience__company-badge {
+    background: none !important;
+    color: $color-navy-800 !important;
+    border: 1px solid rgba($color-navy-800, 0.25) !important;
+  }
+
+  // Contact
+  .contact__wrapper {
+    background: none !important;
+    border: 1px solid rgba($color-navy-800, 0.15) !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+
+  // Не рвём карточки между страницами PDF
+  .metrics__card,
+  .profile__card,
+  .profile__panel,
+  .profile__strength,
+  .experience__item,
+  .education__card,
+  .contact__card,
+  .contact__wrapper {
+    break-inside: avoid;
+  }
+
+  .section__header,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+}

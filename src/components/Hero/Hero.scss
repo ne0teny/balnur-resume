@@ -125,6 +125,11 @@
     letter-spacing: 0.02em;
   }
 
+  // Виден только в печатной/PDF-версии — на экране скрыт
+  &__print-contact {
+    display: none;
+  }
+
   &__coins {
     position: absolute;
     inset: 0;

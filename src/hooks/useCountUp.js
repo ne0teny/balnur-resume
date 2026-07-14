@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react';
 
 export function useCountUp(target, isActive, duration = 1500) {
-  const [value, setValue] = useState(0);
+  const numericTarget = Number(target);
+  const isNumeric = !Number.isNaN(numericTarget);
+  const [value, setValue] = useState(() => (isNumeric ? 0 : target));
 
   useEffect(() => {
-    if (!isActive) return;
+    // На печати досчитываем значение сразу, не дожидаясь анимации,
+    // иначе в PDF может попасть промежуточное число.
+    const onBeforePrint = () => {
+      setValue(isNumeric ? numericTarget : target);
+    };
+    window.addEventListener('beforeprint', onBeforePrint);
 
-    const numericTarget = Number(target);
-    if (Number.isNaN(numericTarget)) {
-      setValue(target);
-      return;
+    if (!isActive || !isNumeric) {
+      return () => window.removeEventListener('beforeprint', onBeforePrint);
     }
 
     let start = 0;
@@ -23,7 +28,9 @@ export function useCountUp(target, isActive, duration = 1500) {
     };
 
     requestAnimationFrame(tick);
-  }, [target, isActive, duration]);
+
+    return () => window.removeEventListener('beforeprint', onBeforePrint);
+  }, [target, isActive, duration, isNumeric, numericTarget]);
 
   return value;
 }

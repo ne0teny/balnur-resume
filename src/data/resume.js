@@ -3,7 +3,7 @@ export const personalInfo = {
   title: 'Финансист',
   tagline: 'Клиентский сервис · Банковские продукты · Финансовая отчётность',
   location: 'Астана, Казахстан',
-  age: 23,
+  age: 22,
   phone: '+7 707 816 49 60',
   email: 'balnurjikek@gmail.com',
   availability: 'Открыта к предложениям',

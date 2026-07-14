@@ -42,6 +42,19 @@ export function Header() {
           </ul>
         </nav>
 
+        <button
+          type="button"
+          className="header__pdf-btn"
+          onClick={() => window.print()}
+          aria-label="Скачать резюме в PDF"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>Скачать PDF</span>
+        </button>
+
         <a href={`tel:${personalInfo.phone.replace(/\s/g, '')}`} className="header__cta">
           Связаться
         </a>

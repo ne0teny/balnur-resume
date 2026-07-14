@@ -19,7 +19,19 @@ export function useInView(options = {}) {
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
+
+    // Печать может произойти до того, как секция попала в область видимости —
+    // принудительно показываем финальное состояние, чтобы в PDF не было "пустых" блоков.
+    const onBeforePrint = () => {
+      setIsInView(true);
+      observer.unobserve(element);
+    };
+    window.addEventListener('beforeprint', onBeforePrint);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeprint', onBeforePrint);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
