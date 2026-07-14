@@ -107,11 +107,16 @@
     }
   }
 
-  &__pdf-btn {
+  &__downloads {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__download-btn {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 0.85rem;
     font-size: 0.85rem;
     font-weight: 600;
     color: $color-white;
@@ -128,14 +133,19 @@
       flex-shrink: 0;
     }
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: rgba($color-gold-500, 0.16);
       border-color: rgba($color-gold-500, 0.4);
       transform: translateY(-1px);
     }
 
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
     span {
-      @media (max-width: 480px) {
+      @media (max-width: 640px) {
         display: none;
       }
     }

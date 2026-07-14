@@ -1,9 +1,11 @@
 @use 'variables' as *;
 
-// Печатная версия резюме (используется браузерным "Печать → Сохранить как PDF").
+// Общие правила "экспортной" раскладки резюме — используются как для
+// браузерной печати (@media print), так и для программного рендера
+// в PDF (класс .pdf-exporting, см. src/utils/generateResumePdf.js).
 // Отключаем декоративную анимацию/фон лендинга и приводим секции
 // к аккуратному чёрно-белому документу, удобному для чтения на бумаге.
-@media print {
+@mixin resume-export-overrides {
   * {
     animation: none !important;
     transition: none !important;
@@ -207,16 +209,28 @@
   .contact__card,
   .contact__wrapper {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .section__header,
   h2,
   h3 {
     break-after: avoid;
+    page-break-after: avoid;
   }
+}
+
+@media print {
+  @include resume-export-overrides;
 
   @page {
     size: A4;
     margin: 14mm 12mm;
   }
+}
+
+// Используется при программной генерации PDF через html2canvas —
+// применяем те же правила без диалога печати браузера.
+.pdf-exporting {
+  @include resume-export-overrides;
 }
